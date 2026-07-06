@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@pullvault/domain": ["../domain/src/index.ts"],
+      "@pullvault/domain/*": ["../domain/src/*"],
+      "@pullvault/shared": ["../shared/src/index.ts"],
+      "@pullvault/shared/*": ["../shared/src/*"]
+    }
+  },
+  "include": ["src/**/*"]
+}

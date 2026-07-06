@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html, body {
+  height: 100%;
+}
+body {
+  @apply bg-zinc-100 text-zinc-900 antialiased;
+  font-family: var(--font-sans);
+}
+code, pre, kbd, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Card reveal stagger — applied per-card in /packs/[id] with inline
+   animationDelay so cards fade-up sequentially. */
+@keyframes card-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-reveal {
+  opacity: 0;
+  animation: card-reveal 300ms ease-out forwards;
+}
+
+/* Inline spinner for action buttons in pending state. Sized for a 12px
+   circle that sits next to button label text. `.spinner` is white-on-dark
+   for primary buttons (bg-zinc-900 text-white); `.spinner-dark` is
+   dark-on-light for secondary buttons (bg-zinc-200 text-zinc-900). */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.spinner-dark {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-top-color: #18181b;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* Top-of-screen navigation progress bar. Runs once per <NavProgress />
+   mount; the component is keyed on pathname so each route change restarts
+   the animation. */
+@keyframes nav-progress {
+  0%   { width: 0;     opacity: 1; }
+  30%  { width: 70%;   opacity: 1; }
+  100% { width: 100%;  opacity: 0; }
+}
+.animate-nav-progress {
+  animation: nav-progress 800ms ease-out forwards;
+}
+
+/* Modal entrance animations. The backdrop fades in; the panel fades in
+   with a subtle scale-up so it reads as "appearing" rather than "popping". */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-modal-backdrop-in {
+  animation: modal-backdrop-in 200ms ease-out forwards;
+}
+
+@keyframes modal-panel-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-modal-panel-in {
+  animation: modal-panel-in 200ms ease-out forwards;
+}
